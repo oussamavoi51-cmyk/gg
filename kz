@@ -1,0 +1,36 @@
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local HttpService = game:GetService("HttpService")
+local ContentProvider = game:GetService("ContentProvider")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LP = Players.LocalPlayer
+
+local LOGO_ID = "rbxassetid://74152855887666"
+task.spawn(function() pcall(function() ContentProvider:PreloadAsync({LOGO_ID}) end) end)
+
+local _isfile = isfile or (syn and syn.isfile) or (getgenv and getgenv().isfile) or function() return false end
+local _readfile = readfile or (syn and syn.readfile) or (getgenv and getgenv().readfile) or function() return nil end
+local _writefile = writefile or (syn and syn.writefile) or (getgenv and getgenv().writefile) or function() end
+local getconnections = getconnections or get_signal_cons or getconnects or (syn and syn.get_signal_cons)
+
+-- ============================================================
+-- STATE
+-- ============================================================
+local State = {
+    normalSpeed = 60, carrySpeed = 30, laggerSpeed = 10.1, lagguerSpeed = 5,
+    speedToggled = false, laggerEnabled = false, lagguerSpeedEnabled = false,
+    infJumpEnabled = false, infJumpMode = "manual",
+    antiRagdollEnabled = false,
+    guiVisible = true, uiLocked = false,
+    autoLeftEnabled = false, autoRightEnabled = false,
+    autoLeftPhase = 1, autoRightPhase = 1,
+    medusaLastUsed = 0, medusaDebounce = false, medusaCounterEnabled = false,
+    batAimbotToggled = false,
+    hittingCooldown = false,
+    batCounterEnabled = false, batCounterDebounce = false,
+    dropEnabled = false, _tpInProgress = false,
+    lastMoveDir = Vector3.new(0, 0, 0),
+    unwalkEnabled = false,
+    batV2Toggled = false,
